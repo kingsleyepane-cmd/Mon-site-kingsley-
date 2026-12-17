@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Epane Kowe — Passionné du Monde Numérique</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #e0e7ff, #f8fafc);
+      color: #1e293b;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* Styles pour le mode sombre activé par JavaScript */
+    body.sombre {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #f1f5f9;
+    }
+
+    .carte {
+      background-color: #ffffff;
+      max-width: 540px;
+      width: 100%;
+      padding: 28px 24px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      transition: background-color 0.3s, box-shadow 0.3s;
+    }
+
+    body.sombre .carte {
+      background-color: #1e293b;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .barre-haut {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 10px;
+    }
+
+    .btn-theme {
+      background-color: #f1f5f9;
+      color: #1e293b;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    body.sombre .btn-theme {
+      background-color: #334155;
+      color: #f8fafc;
+    }
+
+    .avatar {
+      width: 84px;
+      height: 84px;
+      background-color: #2563eb;
+      color: #ffffff;
+      font-size: 30px;
+      font-weight: bold;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0 auto 18px auto;
+    }
+
+    h1 {
+      font-size: 24px;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    body.sombre h1,
+    body.sombre .section h2,
+    body.sombre .bloc-info h3 {
+      color: #f8fafc;
+    }
+
+    .nom {
+      font-size: 18px;
+      font-weight: bold;
+      color: #2563eb;
+      margin-bottom: 14px;
+    }
+
+    body.sombre .nom {
+      color: #60a5fa;
+    }
+
+    .bio {
+      font-size: 15px;
+      color: #475569;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    body.sombre .bio,
+    body.sombre .bloc-info p {
+      color: #cbd5e1;
+    }
+
+    .badges {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    body.sombre .badge {
+      background-color: #1e3a8a;
+      color: #bfdbfe;
+    }
+
+    .section {
+      text-align: left;
+      margin-bottom: 22px;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 18px;
+    }
+
+    body.sombre .section {
+      border-top-color: #334155;
+    }
+
+    .section h2 {
+      font-size: 16px;
+      color: #0f172a;
+      margin-bottom: 12px;
+    }
+
+    .grille-num {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bloc-info {
+      background-color: #f8fafc;
+      border-left: 4px solid #2563eb;
+      padding: 12px 14px;
+      border-radius: 8px;
+    }
+
+    body.sombre .bloc-info {
+      background-color: #0f172a;
+      border-left-color: #60a5fa;
+    }
+
+    .bloc-info h3 {
+      font-size: 14px;
+      color: #1e293b;
+      margin-bottom: 4px;
+    }
+
+    .bloc-info p {
+      font-size: 13px;
+      color: #64748b;
+      line-height: 1.5;
+    }
+
+    .boite-astuce {
+      background-color: #eff6ff;
+      color: #1e40af;
+      font-size: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      margin-bottom: 22px;
+    }
+
+    body.sombre .boite-astuce {
+      background-color: #172554;
+      color: #dbeafe;
+    }
+
+    .btn-secondaire {
+      margin-top: 10px;
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .bouton {
+      display: inline-block;
+      background-color: #2563eb;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .bouton-contour {
+      background-color: transparent;
+      color: #2563eb;
+      border: 2px solid #2563eb;
+    }
+
+    body.sombre .bouton-contour {
+      color: #60a5fa;
+      border-color: #60a5fa;
+    }
+
+    .message-copie {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #16a34a;
+      font-weight: bold;
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="barre-haut" style="justify-content: space-between; align-items: center;">
+      <nav style="display: flex; gap: 12px; font-size: 14px; font-weight: bold;">
+        <a href="index.html" style="color: #2563eb; text-decoration: none;">Accueil</a>
+        <a href="numerique.html" style="color: #64748b; text-decoration: none;">Ressources</a>
+      </nav>
+      <button id="btn-theme" class="btn-theme">Mode sombre</button>
+    </div>    <div class="barre-haut">
+      <button id="btn-theme" class="btn-theme">Mode sombre</button>
+    </div>
+
+    <div class="avatar">EK</div>
+    <h1>Explorer le Monde Numérique</h1>
+    <p class="nom">Je m'appelle Epane Kowe</p>
+    <p class="bio">
+      Étudiant passionné par les nouvelles technologies et le développement web. 
+      Je découvre comment le code façonne les outils numériques d'aujourd'hui et de demain.
+    </p>
+
+    <div class="badges">
+      <span class="badge">HTML5</span>
+      <span class="badge">CSS3</span>
+      <span class="badge">JavaScript</span>
+      <span class="badge">Culture Numérique</span>
+    </div>
+
+    <div class="section">
+      <h2>Ce qui me passionne dans le numérique</h2>
+      <div class="grille-num">
+        <div class="bloc-info">
+          <h3>Création Web</h3>
+          <p>Concevoir des sites clairs, modernes et accessibles sur ordinateur comme sur mobile.</p>
+        </div>
+        <div class="bloc-info">
+          <h3>Intelligence Artificielle &amp; Innovation</h3>
+          <p>Comprendre comment les nouveaux outils numériques facilitent l'apprentissage et le quotidien.</p>
+        </div>
+        <div class="bloc-info">
+          <h3>Sécurité &amp; Bonnes Pratiques</h3>
+          <p>Apprendre à naviguer et développer de manière responsable sur Internet.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="boite-astuce">
+      <p id="texte-astuce">« Le numérique n'est pas seulement un outil, c'est un espace de création ouvert à ceux qui osent apprendre. »</p>
+      <button id="btn-astuce" class="btn-secondaire">Nouvelle astuce numérique</button>
+    </div>
+
+    <div class="actions">
+      <a href="mailto:contact@exemple.com" class="bouton">M'écrire un e-mail</a>
+      <button id="btn-copier" class="bouton bouton-contour">Copier l'e-mail</button>
+    </div>
+    <p id="message-copie" class="message-copie"></p>
+  </div>
+
+  <script>
+    // 1. Basculer entre le mode clair et le mode sombre
+    const btnTheme = document.getElementById('btn-theme');
+    btnTheme.addEventListener('click', function () {
+      document.body.classList.toggle('sombre');
+      if (document.body.classList.contains('sombre')) {
+        btnTheme.textContent = 'Mode clair';
+      } else {
+        btnTheme.textContent = 'Mode sombre';
+      }
+    });
+
+    // 2. Afficher une nouvelle astuce numérique à chaque clic
+    const astuces = [
+      "Astuce HTML : Utilise toujours des balises claires comme <h1>, <p> et <button> pour structurer ta page.",
+      "Astuce CSS : La propriété 'display: flex' est idéale pour aligner facilement tes éléments.",
+      "Astuce Sécurité : Active toujours la double authentification (2FA) sur tes comptes importants.",
+      "Astuce JavaScript : Le JS permet à ta page de réagir aux clics, à la saisie et aux mouvements de l'utilisateur.",
+      "« Le numérique n'est pas seulement un outil, c'est un espace de création ouvert à ceux qui osent apprendre. »"
+    ];
+    let indexAstuce = 0;
+    const texteAstuce = document.getElementById('texte-astuce');
+    const btnAstuce = document.getElementById('btn-astuce');
+
+    btnAstuce.addEventListener('click', function () {
+      indexAstuce = (indexAstuce + 1) % astuces.length;
+      texteAstuce.textContent = astuces[indexAstuce];
+    });
+
+    // 3. Copier l'adresse e-mail au clic
+    const btnCopier = document.getElementById('btn-copier');
+    const messageCopie = document.getElementById('message-copie');
+    const email = "kingsleyepane@gmail.com";
+
+    btnCopier.addEventListener('click', function () {
+      navigator.clipboard.writeText(email).then(function () {
+        messageCopie.textContent = "Adresse e-mail copiée : " + email;
+        setTimeout(function () {
+          messageCopie.textContent = "";
+        }, 2500);
+      });
+    });
+  </script>
+
+</body>
+</html>

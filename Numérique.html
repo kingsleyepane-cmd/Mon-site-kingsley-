@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Epane Kowe — Ressources Numériques</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #e0e7ff, #f8fafc);
+      color: #1e293b;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    body.sombre {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #f1f5f9;
+    }
+
+    .carte {
+      background-color: #ffffff;
+      max-width: 540px;
+      width: 100%;
+      padding: 28px 24px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      transition: background-color 0.3s;
+    }
+
+    body.sombre .carte {
+      background-color: #1e293b;
+    }
+
+    .barre-haut {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .menu {
+      display: flex;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .menu a {
+      text-decoration: none;
+      color: #64748b;
+    }
+
+    .menu a.actif {
+      color: #2563eb;
+    }
+
+    body.sombre .menu a.actif {
+      color: #60a5fa;
+    }
+
+    .btn-theme {
+      background-color: #f1f5f9;
+      color: #1e293b;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    body.sombre .btn-theme {
+      background-color: #334155;
+      color: #f8fafc;
+    }
+
+    h1 {
+      font-size: 23px;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    body.sombre h1,
+    body.sombre .bloc-info h3 {
+      color: #f8fafc;
+    }
+
+    .sous-titre {
+      font-size: 14px;
+      color: #475569;
+      margin-bottom: 20px;
+    }
+
+    body.sombre .sous-titre,
+    body.sombre .bloc-info p {
+      color: #cbd5e1;
+    }
+
+    .grille-num {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: left;
+      margin-bottom: 24px;
+    }
+
+    .bloc-info {
+      background-color: #f8fafc;
+      border-left: 4px solid #2563eb;
+      padding: 12px 14px;
+      border-radius: 8px;
+    }
+
+    body.sombre .bloc-info {
+      background-color: #0f172a;
+      border-left-color: #60a5fa;
+    }
+
+    .bloc-info h3 {
+      font-size: 15px;
+      color: #1e293b;
+      margin-bottom: 4px;
+    }
+
+    .bloc-info p {
+      font-size: 13px;
+      color: #64748b;
+      line-height: 1.5;
+    }
+
+    .bouton {
+      display: inline-block;
+      background-color: #2563eb;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="carte">
+    <div class="barre-haut">
+      <nav class="menu">
+        <a href="index.html">Accueil</a>
+        <a href="numerique.html" class="actif">Ressources</a>
+      </nav>
+      <button id="btn-theme" class="btn-theme">Mode sombre</button>
+    </div>
+
+    <h1>Outils &amp; Ressources du Numérique</h1>
+    <p class="sous-titre">Les indispensables pour apprendre et créer sur le web.</p>
+
+    <div class="grille-num">
+      <div class="bloc-info">
+        <h3>1. Éditeurs de code</h3>
+        <p>Acode sur mobile et Visual Studio Code sur ordinateur pour écrire du HTML, CSS et JavaScript proprement.</p>
+      </div>
+      <div class="bloc-info">
+        <h3>2. Les 3 piliers du Web</h3>
+        <p>HTML structure le contenu, CSS gère le design et les couleurs, et JavaScript apporte l'interactivité.</p>
+      </div>
+      <div class="bloc-info">
+        <h3>3. Plateformes d'apprentissage</h3>
+        <p>MDN Web Docs, freeCodeCamp et les tutoriels interactifs pour progresser étape par étape.</p>
+      </div>
+      <div class="bloc-info">
+        <h3>4. Bonnes pratiques numériques</h3>
+        <p>Sauvegarder régulièrement ses fichiers, tester ses pages sur mobile et protéger ses mots de passe.</p>
+      </div>
+    </div>
+
+    <a href="index.html" class="bouton">Retour à l'accueil</a>
+  </div>
+
+  <script>
+    const btnTheme = document.getElementById('btn-theme');
+    btnTheme.addEventListener('click', function () {
+      document.body.classList.toggle('sombre');
+      btnTheme.textContent = document.body.classList.contains('sombre') ? 'Mode clair' : 'Mode sombre';
+    });
+  </script>
+
+</body>
+</html>
